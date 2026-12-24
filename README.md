@@ -25,7 +25,7 @@
 ## Features
 
 - Switch DNS profiles with two clicks from the menu bar
-- Ships with Cloudflare, Quad9, and AdGuard profiles
+- Ships with Cloudflare, Quad9, AdGuard, Google, Cloudflare Family, Control D Ads, and DNS4EU profiles
 - Create custom profiles with any DNS servers
 - "Off (DHCP)" resets to automatic DNS
 - Apply to all network interfaces or just the primary one
@@ -40,6 +40,10 @@
 | Cloudflare | `1.1.1.1` | `1.0.0.1` |
 | Quad9 | `9.9.9.9` | `149.112.112.112` |
 | AdGuard | `94.140.14.14` | `94.140.15.15` |
+| Google | `8.8.8.8` | `8.8.4.4` |
+| Cloudflare Family | `1.1.1.3` | `1.0.0.3` |
+| Control D Ads | `76.76.2.2` | `76.76.10.2` |
+| DNS4EU | `86.54.11.100` | `86.54.11.200` |
 
 Choose Off (DHCP) to clear these and return to your network's automatic DNS.
 
