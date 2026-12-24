@@ -30,8 +30,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let settingsView = SettingsView()
             .environmentObject(profileStore)
 
+        let hostingView = NSHostingView(rootView: settingsView)
+        if #available(macOS 14.0, *) {
+            hostingView.sceneBridgingOptions = .toolbars
+        }
+
         let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 460, height: 560),
+            contentRect: NSRect(origin: .zero, size: hostingView.fittingSize),
             styleMask: [.titled, .closable, .fullSizeContentView],
             backing: .buffered,
             defer: false
@@ -41,7 +46,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         window.titlebarAppearsTransparent = true
         window.isOpaque = false
         window.backgroundColor = .clear
-        window.contentView = NSHostingView(rootView: settingsView)
+        window.contentView = hostingView
         window.center()
         window.isReleasedWhenClosed = false
         // The window is recreated on demand, so there is no state to restore.

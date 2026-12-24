@@ -10,26 +10,39 @@ struct SettingsView: View {
     @State private var pendingDeletion: DnsProfile?
 
     var body: some View {
-        LiquidGlassContainer(spacing: 18) {
-            VStack(alignment: .leading, spacing: 18) {
-                Text("DNS Switcher")
-                    .font(.system(.title2, design: .rounded).bold())
+        VStack(spacing: 12) {
+            if #unavailable(macOS 14.0) {
+                addButton
+                    .labelStyle(.iconOnly)
+                    .liquidGlassButtonStyle()
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+            }
 
-                ProfilesCard(
+            VStack(spacing: 10) {
+                ProfileList(
                     selection: $selection,
                     onAdd: addProfile,
                     onEdit: editProfile,
                     onDelete: requestDeletion
                 )
-                OptionsCard()
-
-                Spacer(minLength: 0)
-                SettingsFooter()
+                .padding([.horizontal, .bottom], -10)
+                Divider()
+                OptionToggles()
             }
-            .padding(22)
+            .padding(.horizontal, 18)
+            .padding(.bottom, 14)
+            .liquidGlass(in: .rect(cornerRadius: 20))
         }
-        .frame(width: 460, height: 560)
-        .background(.ultraThinMaterial)
+        .padding([.horizontal, .bottom], 16)
+        .padding(.top, 4)
+        .frame(width: 420)
+        .background(.regularMaterial)
+        .toolbar {
+            ToolbarItemGroup {
+                Spacer()
+                addButton
+            }
+        }
         .sheet(item: $editorSubject) { subject in
             ProfileEditorView(
                 profile: subject.profile,
@@ -49,6 +62,11 @@ struct SettingsView: View {
         } message: { _ in
             Text("This profile will be removed. Your current DNS settings stay unchanged.")
         }
+    }
+
+    private var addButton: some View {
+        Button("Add Profile", systemImage: "plus", action: addProfile)
+            .help("Add Profile")
     }
 
     // MARK: - Actions

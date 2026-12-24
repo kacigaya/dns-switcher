@@ -2,18 +2,24 @@ import ServiceManagement
 import SwiftUI
 
 /// App-wide switches: which interfaces to change and the login item.
-struct OptionsCard: View {
+struct OptionToggles: View {
     @EnvironmentObject private var profileStore: ProfileStore
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
     @State private var loginItemError: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Toggle("Apply to all network interfaces", isOn: $profileStore.applyToAll)
+        VStack(alignment: .leading, spacing: 10) {
+            Toggle(isOn: $profileStore.applyToAll) {
+                Text("Apply to all network interfaces")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
             Divider()
-            Toggle("Launch at login", isOn: $launchAtLogin)
-                // macOS 13 predates the zero-argument onChange overload.
-                .onChange(of: launchAtLogin) { setLaunchAtLogin($0) }
+            Toggle(isOn: $launchAtLogin) {
+                Text("Launch at login")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            // macOS 13 predates the zero-argument onChange overload.
+            .onChange(of: launchAtLogin) { setLaunchAtLogin($0) }
 
             if let loginItemError {
                 Label(loginItemError, systemImage: "exclamationmark.triangle.fill")
@@ -23,8 +29,6 @@ struct OptionsCard: View {
             }
         }
         .toggleStyle(.switch)
-        .padding(18)
-        .liquidGlass(in: .rect(cornerRadius: 20))
         .onAppear(perform: syncLaunchAtLogin)
     }
 
