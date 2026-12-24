@@ -5,6 +5,7 @@ MIN_MACOS = 13.0
 COPYRIGHT = Copyright © 2026 Gaya KACI. MIT licensed.
 BUILD_DIR = .build/apple/Products/Release
 APP_BUNDLE = $(BUILD_DIR)/$(APP_NAME).app
+ICON_MASTER = $(APP_NAME).iconset/icon_512x512@2x.png
 DMG_NAME = DNSSwitcher.dmg
 DMG_VOL = $(APP_NAME)_Install
 
@@ -15,16 +16,16 @@ build:
 
 icns:
 	mkdir -p $(APP_NAME).iconset
-	sips -z 16 16     icon.png --out $(APP_NAME).iconset/icon_16x16.png
-	sips -z 32 32     icon.png --out $(APP_NAME).iconset/icon_16x16@2x.png
-	sips -z 32 32     icon.png --out $(APP_NAME).iconset/icon_32x32.png
-	sips -z 64 64     icon.png --out $(APP_NAME).iconset/icon_32x32@2x.png
-	sips -z 128 128   icon.png --out $(APP_NAME).iconset/icon_128x128.png
-	sips -z 256 256   icon.png --out $(APP_NAME).iconset/icon_128x128@2x.png
-	sips -z 256 256   icon.png --out $(APP_NAME).iconset/icon_256x256.png
-	sips -z 512 512   icon.png --out $(APP_NAME).iconset/icon_256x256@2x.png
-	sips -z 512 512   icon.png --out $(APP_NAME).iconset/icon_512x512.png
-	sips -z 1024 1024 icon.png --out $(APP_NAME).iconset/icon_512x512@2x.png
+	swift scripts/render-icon.swift icon.svg $(ICON_MASTER)
+	sips -z 16 16     $(ICON_MASTER) --out $(APP_NAME).iconset/icon_16x16.png
+	sips -z 32 32     $(ICON_MASTER) --out $(APP_NAME).iconset/icon_16x16@2x.png
+	sips -z 32 32     $(ICON_MASTER) --out $(APP_NAME).iconset/icon_32x32.png
+	sips -z 64 64     $(ICON_MASTER) --out $(APP_NAME).iconset/icon_32x32@2x.png
+	sips -z 128 128   $(ICON_MASTER) --out $(APP_NAME).iconset/icon_128x128.png
+	sips -z 256 256   $(ICON_MASTER) --out $(APP_NAME).iconset/icon_128x128@2x.png
+	sips -z 256 256   $(ICON_MASTER) --out $(APP_NAME).iconset/icon_256x256.png
+	sips -z 512 512   $(ICON_MASTER) --out $(APP_NAME).iconset/icon_256x256@2x.png
+	sips -z 512 512   $(ICON_MASTER) --out $(APP_NAME).iconset/icon_512x512.png
 	iconutil -c icns $(APP_NAME).iconset
 
 app: build icns

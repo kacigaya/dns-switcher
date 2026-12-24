@@ -16,6 +16,12 @@
   <a href="https://github.com/kacigaya/dns-switcher/blob/main/LICENSE"><img alt="MIT License" src="https://shieldcn.dev/github/license/kacigaya/dns-switcher.svg?variant=secondary"></a>
 </p>
 
+## Screenshots
+
+| Dark | Light |
+|---|---|
+| <img src="docs/screenshots/preferences-dark.png" alt="Preferences window in dark mode" width="400"> | <img src="docs/screenshots/preferences-light.png" alt="Preferences window in light mode" width="400"> |
+
 ## Features
 
 - Switch DNS profiles with two clicks from the menu bar
@@ -66,7 +72,7 @@ open ".build/apple/Products/Release/DNSSwitcher.app"
 
 ## Usage
 
-Click the globe icon in the menu bar to see your DNS profiles. Select one to apply it. Choose Off (DHCP) to reset to automatic DNS. Open Preferences to manage profiles and settings. In Preferences, double-click a profile to edit it. Right-click a profile to edit or delete it. Press Delete to remove the selected profile.
+Click the globe icon in the menu bar to see your DNS profiles. Select one to apply it. Choose Off (DHCP) to reset to automatic DNS. Open Preferences to manage profiles and settings. In Preferences, double-click a profile to edit it. Right-click a profile or click its … button to edit or delete it. Press Delete to remove the selected profile.
 
 ## How it works
 
