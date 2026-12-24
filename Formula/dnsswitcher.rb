@@ -1,6 +1,6 @@
 cask "dnsswitcher" do
-  version "1.6.0"
-  sha256 "2b4733418a43ab591db67c1711070f1bdbdd9ff99b93853bcc4abd0666448c2e"
+  version "1.7.0"
+  sha256 "d59c63f117cbf4ccfe8e192d2ac47921991347633e24df561f2bc7cde511a654"
 
   url "https://github.com/kacigaya/dns-switcher/releases/download/v#{version}/DNSSwitcher.dmg"
   name "DNS Switcher"
