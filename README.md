@@ -16,6 +16,12 @@
   <a href="https://github.com/kacigaya/dns-switcher/blob/main/LICENSE"><img alt="MIT License" src="https://shieldcn.dev/github/license/kacigaya/dns-switcher.svg?variant=secondary"></a>
 </p>
 
+## Screenshots
+
+| Dark | Light |
+|---|---|
+| <img src="docs/screenshots/preferences-dark.png" alt="Preferences window in dark mode" width="400"> | <img src="docs/screenshots/preferences-light.png" alt="Preferences window in light mode" width="400"> |
+
 ## Features
 
 - Switch DNS profiles with two clicks from the menu bar
