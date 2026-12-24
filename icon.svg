@@ -37,10 +37,6 @@
       <stop offset="0.47" stop-color="#5fc675"/>
       <stop offset="1" stop-color="#37ad62"/>
     </linearGradient>
-    <linearGradient id="server" gradientUnits="userSpaceOnUse" x1="0" y1="750" x2="0" y2="852">
-      <stop offset="0" stop-color="#fdfffe"/>
-      <stop offset="1" stop-color="#aacfee"/>
-    </linearGradient>
     <filter id="shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
       <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.45"/>
     </filter>
@@ -128,30 +124,5 @@
     <g filter="url(#groove)">
       <rect width="1024" height="1024" fill="url(#globe-white)" mask="url(#globe-face)"/>
     </g>
-  </g>
-
-  <!-- server -->
-  <g filter="url(#shadow)" fill="url(#server)">
-    <rect x="751" y="748.5" width="96" height="23.5" rx="5"/>
-    <rect x="751" y="777" width="96" height="23.5" rx="5"/>
-    <rect x="751" y="805.5" width="96" height="23.5" rx="5"/>
-    <rect x="797" y="831.5" width="4" height="11"/>
-    <rect x="751" y="846.5" width="35" height="5.5" rx="2.75"/>
-    <rect x="813" y="846.5" width="35" height="5.5" rx="2.75"/>
-    <circle cx="799" cy="849.5" r="8.25"/>
-  </g>
-  <g fill="#3275ac">
-    <circle cx="762.5" cy="760.25" r="4.25"/>
-    <circle cx="776.25" cy="760.25" r="4.25"/>
-    <circle cx="790" cy="760.25" r="4.25"/>
-    <circle cx="834" cy="760.25" r="4.25"/>
-    <circle cx="762.5" cy="788.75" r="4.25"/>
-    <circle cx="776.25" cy="788.75" r="4.25"/>
-    <circle cx="790" cy="788.75" r="4.25"/>
-    <circle cx="834" cy="788.75" r="4.25"/>
-    <circle cx="762.5" cy="817.25" r="4.25"/>
-    <circle cx="776.25" cy="817.25" r="4.25"/>
-    <circle cx="790" cy="817.25" r="4.25"/>
-    <circle cx="834" cy="817.25" r="4.25"/>
   </g>
 </svg>
